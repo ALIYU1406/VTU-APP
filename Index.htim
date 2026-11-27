@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VTU-APP</title>
+<style>
+body{font-family:Arial;background:#f2f2f2;text-align:center;padding:20px}
+.box{background:white;padding:20px;border-radius:15px}
+button{width:100%;padding:15px;margin:8px 0;border:0;border-radius:10px;background:#6a00ff;color:white;font-size:18px}
+input{width:90%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>VTU-APP</h1>
+<p>Fast Airtime & Data</p>
+<input placeholder="Phone Number">
+<input placeholder="Amount">
+<button>Buy Airtime</button>
+<button>Buy Data</button>
+<button>Check Balance</button>
+<p>Welcome to ALIYU1406 VTU App</p>
+</div>
+</body>
+</html>
