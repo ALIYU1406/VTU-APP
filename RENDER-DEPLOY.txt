@@ -1,0 +1,17 @@
+A/MUAZU DIGITAL DATA — RENDER DEPLOYMENT
+
+Create a Render Web Service from this source repository/ZIP after putting the files in a GitHub repository.
+Build command: npm install && npm run build
+Start command: npm start
+Health check path: /api/health
+Region: Frankfurt
+
+Environment variables required on the WEB SERVICE:
+DATABASE_URL = Internal Database URL from existing Amuazu-digital-data Postgres (secret)
+SESSION_SECRET = random secret, at least 32 characters
+ADMIN_EMAIL = leave unset for first deployment; after you create your own owner account, set it to that exact email and redeploy before sharing the site
+PAYSTACK_TEST_SECRET_KEY = optional test key only; leave unset for simulated wallet funding
+
+Never paste DATABASE_URL, SESSION_SECRET, or Paystack secret into chat or commit them to GitHub.
+
+This deployment remains in sandbox mode: no real data vending. ASGByte/Rcards are intentionally disabled pending API verification and secure credentials. The Render free database shown in the dashboard expires Dec 27, 2026; arrange durable storage before then.

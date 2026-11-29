@@ -1,0 +1,15 @@
+{
+  "name": "amuazu-digital-data",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "esbuild src/app.js --bundle --minify --outfile=public/assets/app.js",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "pg": "^8.16.3"
+  }
+}
