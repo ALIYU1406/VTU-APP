@@ -9,9 +9,11 @@ Region: Frankfurt
 Environment variables required on the WEB SERVICE:
 DATABASE_URL = Internal Database URL from existing Amuazu-digital-data Postgres (secret)
 SESSION_SECRET = random secret, at least 32 characters
-ADMIN_EMAIL = leave unset for first deployment; after you create your own owner account, set it to that exact email and redeploy before sharing the site
-PAYSTACK_TEST_SECRET_KEY = optional test key only; leave unset for simulated wallet funding
+ADMIN_EMAIL = set only to the exact owner account email after the owner account is created; keep the site private during this setup because registration does not verify email ownership
+PAYSTACK_TEST_SECRET_KEY = optional Paystack test key only; wallet funding stays unavailable when unset
+RCARDS_API_TOKEN = your private Rcards API token (Render Environment only; do not paste into chat or commit to GitHub)
+ASGBYTE_API_KEY = only after the exact ASGByte endpoint contract is confirmed
 
 Never paste DATABASE_URL, SESSION_SECRET, or Paystack secret into chat or commit them to GitHub.
 
-This deployment remains in sandbox mode: no real data vending. ASGByte/Rcards are intentionally disabled pending API verification and secure credentials. The Render free database shown in the dashboard expires Dec 27, 2026; arrange durable storage before then.
+This deployment remains in restricted test mode: Rcards read-only plan and balance checks are enabled for admins; customer data purchases remain blocked until supplier transaction verification, idempotency and refund/reconciliation behaviour are verified. ASGByte remains disabled. The Render free database shown in the dashboard expires Dec 27, 2026; arrange durable storage before then.

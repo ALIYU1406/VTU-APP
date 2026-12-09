@@ -1,0 +1,18 @@
+A/MUAZU DIGITAL DATA — RCARDS CONNECTION STATUS
+
+Implemented from the official Rcards documentation at https://rcards.com.ng/doc.php:
+- Server-side POST https://rcards.com.ng/api/pay
+- Authorization: Bearer <RCARDS_API_TOKEN>
+- Read-only plan lookup using action=get_plans and data_type sme/corporate/bucket/pin
+- Read-only supplier balance lookup using action=balance
+- Admin-only routes: GET /api/admin/providers/rcards/plans?data_type=corporate&network=MTN and GET /api/admin/providers/rcards/balance
+
+Safety restrictions:
+- Customer purchases remain disabled. The public documentation does not specify a transaction status lookup/reference mechanism or definitive settlement semantics. Do not debit customer wallets or mark orders complete based only on a buy_data response until this is verified.
+- ASGByte remains disabled.
+- Paystack remains test-only.
+
+Required Render environment variable:
+- RCARDS_API_TOKEN (private; set only in Render Environment; never in source code, GitHub, frontend, or chat).
+
+After deploying, sign in as the admin account. The dashboard displays an Rcards connection-check panel with buttons for balance and MTN corporate plans. The API token itself is not needed in this chat. If the token is missing/invalid, the panel reports an error without exposing it.

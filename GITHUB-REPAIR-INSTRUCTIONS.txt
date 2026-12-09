@@ -1,0 +1,22 @@
+A/MUAZU DIGITAL DATA — SOURCE RESTORE
+
+This archive is the complete Render-ready source tree. Extract it and replace the contents of the GitHub repository ALIYU1406/VTU-APP on branch main with these files, preserving folders.
+
+Important paths:
+- package.json
+- .node-version and .nvmrc (Node 24)
+- server.mjs and providers.mjs
+- src/app.js (FULL frontend; do not replace with a placeholder)
+- public/index.html, public/styles.css, public/mark.svg
+- db/render-migration.sql and db/schema.ts
+
+Render settings:
+- Runtime: Node
+- Root Directory: blank
+- Build: npm install && npm run build
+- Start: npm start
+- Health check: /api/health
+
+Keep existing Render environment variables and database settings. Never put secrets in GitHub.
+
+SAFETY: this remains a sandbox. Wallet funding requires Paystack test credentials and verified checkout; data purchases are deliberately disabled until supplier fulfilment and reconciliation are verified. Do not accept customer money or advertise live data delivery yet.

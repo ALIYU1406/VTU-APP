@@ -1,0 +1,17 @@
+Hello ASGByte Support,
+
+I am integrating the ASGByte 2.0 B2B API into my VTU application, A/MUAZU DIGITAL DATA.
+
+I have the production base URL https://api.asgbyte.com/v1/b2b and will authenticate server-side using the X-ASGBYTE-KEY header. Please send the official API documentation or Postman collection for the following:
+
+1. GET endpoint to list data plans, including required query parameters and response example.
+2. POST endpoint to purchase data, including the exact request body fields for network, plan/product ID, recipient phone number, plan type (SME, Corporate, Gifting), and client reference/idempotency key.
+3. Exact success, pending, and failure response examples, including transaction/reference IDs.
+4. Endpoint to check transaction status and rules for retrying a timed-out purchase without double charging.
+5. Webhook event format, HMAC signature verification instructions, and how to acknowledge a webhook.
+6. Whether the API wallet is debited before or after fulfillment, and the official refund/reversal behaviour for failed or pending orders.
+7. Whether there is a sandbox environment and test credentials.
+
+Please confirm the exact production endpoints and provide a complete cURL example for fetching plans and buying an MTN data bundle. I will keep the API secret private and send requests only from my backend.
+
+Thank you.

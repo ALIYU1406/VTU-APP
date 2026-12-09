@@ -30,8 +30,32 @@ async function body(req) { let raw=''; for await (const chunk of req) { raw+=chu
 async function passwordHash(password) { const salt=randomBytes(16); const key=await scrypt(password,salt,64); return `${salt.toString('hex')}:${key.toString('hex')}`; }
 async function passwordMatches(password, encoded) { if(!encoded) return false; const [saltHex,keyHex]=encoded.split(':'); const expected=Buffer.from(keyHex,'hex'); const actual=await scrypt(password,Buffer.from(saltHex,'hex'),64); return expected.length===actual.length && timingSafeEqual(expected,actual); }
 async function ensureSchema() {
+  // Bootstrap an empty Render PostgreSQL database as well as safely upgrade
+  // databases created by an earlier version of this app.
+  await pool.query(`DO $$ BEGIN CREATE TYPE amuazu_network AS ENUM ('mtn','airtel','glo','9mobile'); EXCEPTION WHEN duplicate_object THEN NULL; END $$`);
+  await pool.query(`DO $$ BEGIN CREATE TYPE amuazu_transaction_kind AS ENUM ('funding','data'); EXCEPTION WHEN duplicate_object THEN NULL; END $$`);
+  await pool.query(`DO $$ BEGIN CREATE TYPE amuazu_transaction_status AS ENUM ('pending','completed','failed','refunded'); EXCEPTION WHEN duplicate_object THEN NULL; END $$`);
+  await pool.query(`CREATE TABLE IF NOT EXISTS amuazu_customers (
+    id uuid PRIMARY KEY, email text NOT NULL, name text NOT NULL,
+    balance_kobo integer NOT NULL DEFAULT 0 CHECK (balance_kobo >= 0),
+    suspended boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now(),
+    password_hash text
+  )`);
   await pool.query(`ALTER TABLE amuazu_customers ADD COLUMN IF NOT EXISTS password_hash text`);
   await pool.query(`CREATE UNIQUE INDEX IF NOT EXISTS amuazu_customers_email_lower ON amuazu_customers (lower(email))`);
+  await pool.query(`CREATE TABLE IF NOT EXISTS amuazu_plans (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(), network amuazu_network NOT NULL,
+    label text NOT NULL, validity text NOT NULL, price_kobo integer NOT NULL CHECK (price_kobo > 0),
+    active boolean NOT NULL DEFAULT true, updated_at timestamptz NOT NULL DEFAULT now()
+  )`);
+  await pool.query(`CREATE TABLE IF NOT EXISTS amuazu_transactions (
+    id uuid PRIMARY KEY, customer_id uuid NOT NULL REFERENCES amuazu_customers(id),
+    kind amuazu_transaction_kind NOT NULL, status amuazu_transaction_status NOT NULL,
+    amount_kobo integer NOT NULL CHECK (amount_kobo > 0), source text NOT NULL, label text NOT NULL,
+    network amuazu_network, phone_last_four text, plan_id uuid REFERENCES amuazu_plans(id),
+    created_at timestamptz NOT NULL DEFAULT now()
+  )`);
+  await pool.query(`CREATE INDEX IF NOT EXISTS amuazu_customer_history ON amuazu_transactions (customer_id, created_at)`);
 }
 async function currentUser(req) {
   const id=readSession(cookie(req)); if(!id) throw fail(401,'Sign in to continue.');
@@ -72,16 +96,45 @@ async function api(req,res,url) {
     const [accounts,catalog,history]=await Promise.all([pool.query('SELECT id,email,name,balance_kobo AS balance,suspended,created_at AS "createdAt" FROM amuazu_customers ORDER BY created_at DESC LIMIT 100'),pool.query('SELECT id,network,label,validity,price_kobo AS price,active,updated_at AS "updatedAt" FROM amuazu_plans ORDER BY updated_at DESC LIMIT 200'),pool.query('SELECT * FROM amuazu_transactions ORDER BY created_at DESC LIMIT 100')]);
     return json(res,200,{accounts:accounts.rows,plans:catalog.rows,history:history.rows.map(mapTx),suppliers:Object.values(suppliers).map(({name,mode})=>({name,mode}))});
   }
+  if(method==='GET' && route==='/admin/providers/rcards/balance') {
+    if(!user.admin) throw fail(403,'Administrator access is required.');
+    try {
+      const balance=await suppliers.rcards.balance();
+      return json(res,200,{provider:'Rcards',balance});
+    } catch(error) {
+      throw fail(502,error.message || 'Rcards balance lookup failed.');
+    }
+  }
+  if(method==='GET' && route==='/admin/providers/rcards/plans') {
+    if(!user.admin) throw fail(403,'Administrator access is required.');
+    const dataType=url.searchParams.get('data_type') || 'corporate';
+    const network=url.searchParams.get('network') || undefined;
+    if(network && !['MTN','AIRTEL','GLO','9MOBILE','MTN-CG'].includes(network.toUpperCase())) throw fail(400,'Unsupported Rcards network.');
+    try {
+      const plans=await suppliers.rcards.getPlans(dataType,network?.toUpperCase());
+      return json(res,200,{provider:'Rcards',dataType,network:network?.toUpperCase() || null,plans});
+    } catch(error) {
+      throw fail(502,error.message || 'Rcards plan lookup failed.');
+    }
+  }
   if(method!=='POST') throw fail(404,'Not found.');
   if(req.headers['content-type']?.split(';')[0]!=='application/json') throw fail(415,'Expected JSON.');
   const data=await body(req);
   if(route==='/fund') {
     const {amount,id}=data; if(!uuid(id)||!Number.isSafeInteger(amount)||amount<10000||amount>10000000) throw fail(400,'Enter an amount between ₦100 and ₦100,000.');
-    const checkout=paystack.available(); const entry=await pool.query(`INSERT INTO amuazu_transactions (id,customer_id,kind,status,amount_kobo,source,label) VALUES ($1,$2,'funding',$3,$4,$5,'Wallet funding') ON CONFLICT (id) DO NOTHING RETURNING *`,[id,user.id,checkout?'pending':'completed',amount,checkout?'paystack_test':'simulation']);
+    // Never credit a wallet with simulated money. Even test-mode funding must
+    // be verified by Paystack before the balance changes.
+    if(!paystack.available()) throw fail(503,'Wallet funding is temporarily unavailable. Paystack test credentials are not configured.');
+    const entry=await pool.query(`INSERT INTO amuazu_transactions (id,customer_id,kind,status,amount_kobo,source,label) VALUES ($1,$2,'funding','pending',$3,'paystack_test','Wallet funding') ON CONFLICT (id) DO NOTHING RETURNING *`,[id,user.id,amount]);
     if(!entry.rows[0]) throw fail(409,'This funding reference is already in use.');
-    if(!checkout) await pool.query('UPDATE amuazu_customers SET balance_kobo=balance_kobo+$1 WHERE id=$2',[amount,user.id]);
-    if(!checkout) return json(res,200,{entry:mapTx(entry.rows[0])});
-    const origin=`https://${req.headers.host}`; const checkoutUrl=await paystack.initialize({email:user.email,amount,id,origin}); return json(res,200,{entry:mapTx(entry.rows[0]),checkoutUrl});
+    try {
+      const origin=`https://${req.headers.host}`;
+      const checkoutUrl=await paystack.initialize({email:user.email,amount,id,origin});
+      return json(res,200,{entry:mapTx(entry.rows[0]),checkoutUrl});
+    } catch(error) {
+      await pool.query("UPDATE amuazu_transactions SET status='failed' WHERE id=$1 AND status='pending'",[id]);
+      throw error;
+    }
   }
   if(route==='/fund/verify') {
     if(!uuid(data.id)) throw fail(400,'Invalid funding reference.');
@@ -91,8 +144,9 @@ async function api(req,res,url) {
     const settled=await pool.query('SELECT * FROM amuazu_transactions WHERE id=$1',[data.id]); return json(res,200,{entry:mapTx(settled.rows[0])});
   }
   if(route==='/orders') {
-    const {id,planId,phone,price}=data; if(!uuid(id)||!uuid(planId)||!Number.isSafeInteger(price)||price<1||!/^0[789][01]\d{8}$/.test(phone||'')) throw fail(400,'Choose a valid plan and enter a valid Nigerian mobile number.');
-    const client=await pool.connect(); try { await client.query('BEGIN'); const prior=await client.query('SELECT * FROM amuazu_transactions WHERE id=$1 AND customer_id=$2 FOR UPDATE',[id,user.id]); if(prior.rows[0]) { const old=prior.rows[0]; if(old.kind!=='data'||old.plan_id!==planId||old.amount_kobo!==price||old.phone_last_four!==phone.slice(-4)) throw fail(409,'This order reference is already in use.'); await client.query('COMMIT'); return json(res,200,{entry:mapTx(old)}); } const c=await client.query('SELECT balance_kobo,suspended FROM amuazu_customers WHERE id=$1 FOR UPDATE',[user.id]); if(!c.rows[0]||c.rows[0].suspended) throw fail(403,'This account is unavailable.'); const p=await client.query('SELECT * FROM amuazu_plans WHERE id=$1 AND active=true FOR SHARE',[planId]); if(!p.rows[0]||p.rows[0].price_kobo!==price) throw fail(409,'This plan or price is no longer available.'); if(c.rows[0].balance_kobo<price) throw fail(409,'Not enough wallet funds.'); await client.query('UPDATE amuazu_customers SET balance_kobo=balance_kobo-$1 WHERE id=$2',[price,user.id]); const saved=await client.query("INSERT INTO amuazu_transactions (id,customer_id,kind,status,amount_kobo,source,label,network,phone_last_four,plan_id) VALUES ($1,$2,'data','completed',$3,'simulation',$4,$5,$6,$7) RETURNING *",[id,user.id,price,p.rows[0].label,p.rows[0].network,phone.slice(-4),planId]); await client.query('COMMIT'); return json(res,200,{entry:mapTx(saved.rows[0])}); } catch(e){await client.query('ROLLBACK');throw e;} finally{client.release();}
+    // Intentionally fail closed: no wallet debit until Rcards transaction
+    // status verification, idempotency and refund/reconciliation are tested.
+    throw fail(503,'Data purchases are not enabled yet. Your wallet has not been charged.');
   }
   if(route.startsWith('/admin/')) {
     if(!user.admin) throw fail(403,'Administrator access is required.');

@@ -1,0 +1,24 @@
+A/MUAZU DIGITAL DATA — DECEMBER 8 SAFETY REPAIR
+
+This package combines the Render backend package with the repaired customer dashboard.
+
+Safety fixes in this revision:
+- Wallet funding fails closed if Paystack test credentials are absent; it never credits simulated money.
+- If Paystack checkout initialization fails, the pending funding transaction is marked failed.
+- Data purchase endpoint fails closed while supplier fulfilment is disabled; it does not debit the customer wallet. The unreachable simulated-order code has been removed.
+- Node runtime follows the Node 24 major line rather than a specific patch version.
+
+Current limitations:
+- Paystack adapter is test-mode only. No live secret key is supported yet.
+- Rcards and ASGByte live fulfilment remain disabled pending verified official API request/response contracts.
+- The customer app is NOT ready for public sales. Do not accept customer money or advertise live data delivery.
+
+Render settings: Runtime Node; Build npm install && npm run build; Start npm start; Health check /api/health.
+Keep DATABASE_URL, SESSION_SECRET, Paystack keys, Rcards token and ASGByte key in Render environment variables only.
+
+Rcards read-only additions:
+- POST /api/pay with Bearer token, action=get_plans and data_type (sme/corporate/bucket/pin).
+- POST /api/pay with Bearer token, action=balance.
+- Admin-only routes: GET /api/admin/providers/rcards/plans?data_type=corporate&network=MTN and GET /api/admin/providers/rcards/balance.
+- Admin dashboard buttons now run these checks and display the response.
+- Required Render variable: RCARDS_API_TOKEN. Never put it in GitHub or chat.
