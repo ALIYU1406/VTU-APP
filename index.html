@@ -1,25 +1,107 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VTU-APP</title>
-<style>
-body{font-family:Arial;background:#f2f2f2;text-align:center;padding:20px}
-.box{background:white;padding:20px;border-radius:15px}
-button{width:100%;padding:15px;margin:8px 0;border:0;border-radius:10px;background:#6a00ff;color:white;font-size:18px}
-input{width:90%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a56">
+  <title>A/MUAZU DIGITAL DATA</title>
+  <style>
+    :root{--navy:#102a56;--blue:#1769e0;--blue2:#eaf2ff;--ink:#17243a;--muted:#718096;--line:#e6ebf2;--bg:#f4f7fb;--white:#fff;--green:#12805c;--red:#b42318}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink)}
+    button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+    .top{background:linear-gradient(120deg,#102a56,#1769e0);color:#fff;padding:22px max(18px,calc((100% - 1100px)/2)) 28px}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;letter-spacing:.2px;font-size:18px}.brand small{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing:1.5px;margin-top:3px}
+    .pill{font-size:11px;font-weight:800;letter-spacing:.8px;padding:7px 10px;border:1px solid #ffffff55;border-radius:30px;background:#ffffff18}
+    .welcome{margin-top:25px}.welcome h1{font-size:clamp(23px,5vw,31px);margin:0 0 7px}.welcome p{margin:0;color:#dbe8ff;font-size:14px}
+    main{max-width:1100px;margin:-12px auto 40px;padding:0 16px}
+    .notice{background:#fff7e6;border:1px solid #f2d28b;color:#805b12;border-radius:13px;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:16px}
+    .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.panel{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 5px 20px #1b36520a}
+    .balance{background:linear-gradient(135deg,#fff,#f1f6ff)}.eyebrow{font-size:12px;color:var(--muted);font-weight:650}.amount{font-size:32px;font-weight:850;letter-spacing:-1px;margin:7px 0 13px}.subtle{font-size:12px;color:var(--muted)}
+    .actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:12px 15px;font-weight:750;background:var(--blue);color:white}.btn.secondary{background:var(--blue2);color:var(--blue)}.btn.dark{background:var(--navy)}.btn:disabled{opacity:.55;cursor:not-allowed}
+    h2{font-size:17px;margin:0 0 15px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 2px 12px}
+    .services{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.service{border:1px solid var(--line);border-radius:14px;padding:15px 8px;text-align:center;background:#fff}.service .ico{font-size:23px}.service strong{display:block;font-size:12px;margin-top:7px}.service span{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+    .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #dce3ed;border-radius:10px;padding:12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769e018}
+    .tabs{display:flex;gap:8px;margin-bottom:15px}.tab{border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:#fff;color:var(--muted);font-size:13px;font-weight:700}.tab.active{background:var(--blue2);color:var(--blue);border-color:#c8dcff}
+    .status{font-size:13px;margin-top:10px;min-height:18px}.status.error{color:var(--red)}.status.ok{color:var(--green)}
+    .history{width:100%;border-collapse:collapse;font-size:12px}.history th,.history td{text-align:left;padding:11px 7px;border-bottom:1px solid var(--line)}.history th{color:var(--muted);font-weight:700}.empty{text-align:center;color:var(--muted);padding:20px 8px;font-size:13px}
+    .authwrap{max-width:430px;margin:26px auto}.authwrap .panel{padding:22px}.authwrap h2{font-size:21px}.mutelink{color:var(--blue);font-size:13px;font-weight:700;background:none;border:0;padding:8px 0}
+    footer{text-align:center;color:#8a96a8;font-size:11px;padding:10px 15px 28px}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}.services{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr}.top{padding-left:18px;padding-right:18px}main{margin-top:-10px}}
+  </style>
 </head>
 <body>
-<div class="box">
-<h1>VTU-APP</h1>
-<p>Fast Airtime & Data</p>
-<input placeholder="Phone Number">
-<input placeholder="Amount">
-<button>Buy Airtime</button>
-<button>Buy Data</button>
-<button>Check Balance</button>
-<p>Welcome to ALIYU1406 VTU App</p>
-</div>
+<header class="top">
+  <div class="topline"><div class="brand">A/MUAZU DIGITAL DATA<small>SMART VTU SERVICES</small></div><div class="pill">SANDBOX ENVIRONMENT</div></div>
+  <div class="welcome"><h1 id="greeting">Welcome</h1><p>Manage your wallet and stay connected.</p></div>
+</header>
+<main>
+  <div class="notice"><strong>Test environment:</strong> this app is not yet approved for customer transactions. Wallet funding requires Paystack test verification. Data purchases are currently disabled; the Rcards admin checks only read plans and balance.</div>
+
+  <section id="auth" class="authwrap">
+    <div class="panel">
+      <div class="tabs"><button class="tab active" id="loginTab" type="button">Sign in</button><button class="tab" id="registerTab" type="button">Create account</button></div>
+      <h2 id="authTitle">Welcome back</h2>
+      <form id="authForm">
+        <div class="field hidden" id="nameField"><label for="name">Full name</label><input id="name" autocomplete="name" placeholder="Your full name"></div>
+        <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"></div>
+        <button class="btn" id="authSubmit" type="submit" style="width:100%">Sign in</button>
+        <div class="status" id="authStatus" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="grid">
+      <div class="panel balance">
+        <div class="eyebrow">WALLET BALANCE</div><div class="amount" id="balance">₦0.00</div>
+        <div class="actions"><button class="btn" id="fundBtn" type="button">＋ Fund wallet</button><button class="btn secondary" id="refreshBtn" type="button">Refresh</button></div>
+        <div class="subtle" id="accountEmail" style="margin-top:12px"></div>
+      </div>
+      <div class="panel">
+        <h2>Account</h2><div class="eyebrow">SIGNED IN AS</div><p id="accountName" style="font-weight:750;margin:6px 0 16px">Customer</p>
+        <button class="btn secondary" id="logoutBtn" type="button">Sign out</button>
+      </div>
+    </div>
+
+    <div class="sectionhead"><h2>Services</h2><span class="subtle">Choose a service</span></div>
+    <div class="services">
+      <div class="service"><div class="ico">📶</div><strong>Buy Data</strong><span>Sandbox only</span></div>
+      <div class="service"><div class="ico">📱</div><strong>Airtime</strong><span>Not connected</span></div>
+      <div class="service"><div class="ico">📺</div><strong>Cable TV</strong><span>Not connected</span></div>
+      <div class="service"><div class="ico">⚡</div><strong>Electricity</strong><span>Not connected</span></div>
+    </div>
+
+    <div class="sectionhead"><h2>Buy data</h2><span class="subtle">Purchases temporarily disabled</span></div>
+    <div class="panel">
+      <form id="orderForm">
+        <div class="formgrid">
+          <div class="field"><label for="network">Network</label><select id="network"><option value="mtn">MTN</option><option value="airtel">Airtel</option><option value="glo">Glo</option><option value="9mobile">9mobile</option></select></div>
+          <div class="field"><label for="plan">Available plan</label><select id="plan" required><option value="">Loading plans…</option></select></div>
+          <div class="field"><label for="phone">Recipient phone number</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="08012345678" required></div>
+        </div>
+        <button class="btn" id="orderBtn" type="submit">Buy data</button>
+        <div class="status" id="orderStatus" role="status"></div>
+      </form>
+    </div>
+
+
+    <section id="adminRcards" class="panel hidden" style="margin-top:22px">
+      <h2>Rcards connection check</h2>
+      <p class="subtle" style="margin:6px 0 14px">Admin only · read-only checks. No customer wallet will be charged.</p>
+      <div class="actions" style="display:flex;gap:9px;flex-wrap:wrap">
+        <button class="btn secondary" id="rcardsBalanceBtn" type="button">Check Rcards balance</button>
+        <button class="btn secondary" id="rcardsPlansBtn" type="button">Load MTN corporate plans</button>
+      </div>
+      <div class="status" id="rcardsStatus" role="status" style="margin-top:12px"></div>
+      <pre id="rcardsResult" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;background:#f5f7f3;padding:12px;border-radius:8px;font-size:12px"></pre>
+    </section>
+
+    <div class="sectionhead"><h2>Recent transactions</h2><span class="subtle">Latest activity</span></div>
+    <div class="panel" style="overflow-x:auto"><table class="history"><thead><tr><th>DETAILS</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="history"><tr><td colspan="3" class="empty">No transactions yet</td></tr></tbody></table></div>
+  </section>
+</main>
+<footer>© A/MUAZU DIGITAL DATA · Secure account access</footer>
+<script src="/assets/app.js" defer></script>
 </body>
 </html>
