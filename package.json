@@ -1,3 +1,4 @@
+
 {
   "name": "amuazu-digital-data",
   "version": "1.0.0",
@@ -7,7 +8,7 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "build": "mkdir -p public/assets && cp src/app.js public/assets/app.js",
+    "build": "node --check server.mjs && node --check providers.mjs && node --check public/assets/app.js",
     "start": "node server.mjs"
   },
   "dependencies": {
