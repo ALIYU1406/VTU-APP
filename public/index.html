@@ -2,377 +2,232 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102a56">
-  <title>A/MUAZU DIGITAL DATA</title>
-  <style>
-    :root {
-      --navy: #102a56;
-      --blue: #1769d2;
-      --green: #15945b;
-      --bg: #f3f6fb;
-      --white: #ffffff;
-      --text: #17243a;
-      --muted: #66758b;
-      --border: #dce4ef;
-      --red: #c83232;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    header {
-      background: var(--navy);
-      color: white;
-      padding: 19px 16px;
-      text-align: center;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 21px;
-    }
-
-    header p {
-      margin: 7px 0 0;
-      font-size: 12px;
-      opacity: .85;
-    }
-
-    main {
-      width: min(100% - 24px, 850px);
-      margin: 22px auto;
-    }
-
-    .panel {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 18px;
-      margin-bottom: 17px;
-      box-shadow: 0 3px 12px rgba(20, 40, 70, .04);
-    }
-
-    h2, h3 { margin-top: 0; }
-
-    h2 { font-size: 20px; }
-    h3 { font-size: 17px; }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: bold;
-      margin: 12px 0 6px;
-    }
-
-    input, select {
-      display: block;
-      width: 100%;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: white;
-      font-size: 15px;
-      color: var(--text);
-    }
-
-    button {
-      border: 0;
-      background: var(--blue);
-      color: white;
-      border-radius: 8px;
-      padding: 12px 16px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-    }
-
-    .primary {
-      width: 100%;
-      margin-top: 16px;
-    }
-
-    .secondary {
-      background: #e9f0fa;
-      color: var(--navy);
-    }
-
-    .danger { background: var(--red); }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .tabs button { flex: 1; }
-
-    .hidden { display: none !important; }
-
-    .muted {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .notice {
-      background: #fff5d9;
-      border: 1px solid #f0d78b;
-      color: #72530b;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      margin-bottom: 16px;
-    }
-
-    .wallet {
-      background: var(--navy);
-      color: white;
-      border-radius: 12px;
-      padding: 20px;
-    }
-
-    .wallet strong {
-      display: block;
-      font-size: 27px;
-      margin-top: 8px;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .actions button { flex: 1; }
-
-    .status {
-      min-height: 18px;
-      margin-top: 10px;
-      font-size: 13px;
-      color: var(--muted);
-      overflow-wrap: anywhere;
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      min-width: 440px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 11px 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      color: var(--muted);
-      background: #f7f9fc;
-    }
-
-    .admin-heading {
-      color: var(--green);
-      border-bottom: 2px solid #e3f2e9;
-      padding-bottom: 10px;
-    }
-
-    .admin-section {
-      border-top: 1px solid var(--border);
-      padding-top: 15px;
-      margin-top: 18px;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      padding: 20px;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a56">
+<title>A/MUAZU DIGITAL DATA</title>
+<style>
+:root {
+--navy:#102a56;--blue:#1769d2;--green:#15945b;
+--bg:#f3f6fb;--white:#fff;--text:#17243a;
+--muted:#66758b;--border:#dce4ef;--red:#c83232;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--navy);color:white;padding:19px 16px;text-align:center}
+header h1{margin:0;font-size:21px}
+header p{margin:7px 0 0;font-size:12px;opacity:.85}
+main{width:min(100% - 24px,900px);margin:22px auto}
+.panel{background:white;border:1px solid var(--border);border-radius:13px;padding:18px;margin-bottom:17px;box-shadow:0 3px 12px rgba(20,40,70,.04)}
+h2,h3{margin-top:0}h2{font-size:20px}h3{font-size:17px}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}
+input,select{display:block;width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:white;font-size:15px;color:var(--text)}
+button{border:0;background:var(--blue);color:white;border-radius:8px;padding:12px 16px;font-size:14px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+.primary{width:100%;margin-top:16px}
+.secondary{background:#e9f0fa;color:var(--navy)}
+.danger{background:var(--red)}
+.tabs,.actions{display:flex;flex-wrap:wrap;gap:8px}
+.tabs{margin-bottom:16px}.tabs button,.actions button{flex:1}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:13px}
+.notice{background:#fff5d9;border:1px solid #f0d78b;color:#72530b;padding:12px;border-radius:8px;font-size:13px;margin-bottom:16px}
+.wallet{background:var(--navy);color:white;border-radius:12px;padding:20px}
+.wallet strong{display:block;font-size:27px;margin-top:8px}
+.actions{margin-top:14px}
+.status{min-height:18px;margin-top:10px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.status.error{color:var(--red)}.status.ok{color:var(--green)}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:440px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);background:#f7f9fc}
+.admin-heading{color:var(--green);border-bottom:2px solid #e3f2e9;padding-bottom:10px}
+.admin-section{border-top:1px solid var(--border);padding-top:15px;margin-top:18px}
+.provider-card{background:#f7f9fc;border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px}
+.provider-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.provider-actions button{flex:1}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
 </head>
-
 <body>
-  <header>
-    <h1>A/MUAZU DIGITAL DATA</h1>
-    <p>Reliable Data, Airtime and Digital Services</p>
-  </header>
+<header>
+<h1>A/MUAZU DIGITAL DATA</h1>
+<p>Reliable Data, Airtime and Digital Services</p>
+</header>
 
-  <main>
-    <section id="auth" class="panel">
-      <div class="tabs">
-        <button type="button" id="loginTab">Login</button>
-        <button type="button" id="registerTab" class="secondary">Create Account</button>
-      </div>
+<main>
+<section id="auth" class="panel">
+<div class="tabs">
+<button type="button" id="loginTab">Login</button>
+<button type="button" id="registerTab" class="secondary">Create Account</button>
+</div>
+<h2 id="authTitle">Login to your account</h2>
+<form id="authForm">
+<div id="nameField" class="hidden">
+<label for="name">Full name</label>
+<input id="name" name="name" autocomplete="name">
+</div>
+<label for="email">Email address</label>
+<input id="email" name="email" type="email" required autocomplete="email">
+<label for="password">Password</label>
+<input id="password" name="password" type="password" required autocomplete="current-password">
+<button id="authSubmit" class="primary" type="submit">Login</button>
+<p id="authStatus" class="status"></p>
+</form>
+</section>
 
-      <h2 id="authTitle">Login to your account</h2>
+<section id="dashboard" class="hidden">
+<div class="panel">
+<h2>Welcome, <span id="greeting">Customer</span></h2>
+<p class="muted" id="accountName"></p>
+<p class="muted" id="accountEmail"></p>
+<div class="wallet">
+Wallet Balance
+<strong id="balance">₦0.00</strong>
+</div>
+<div class="actions">
+<button type="button" id="fundBtn">Fund Wallet</button>
+<button type="button" id="refreshBtn" class="secondary">Refresh</button>
+<button type="button" id="logoutBtn" class="danger">Logout</button>
+</div>
+</div>
 
-      <form id="authForm">
-        <div id="nameField" class="hidden">
-          <label for="name">Full name</label>
-          <input id="name" name="name" autocomplete="name">
-        </div>
+<div class="notice">
+Test environment: customer transactions are not yet approved.
+Data purchases are currently disabled. Only verified Paystack test payments should credit the wallet.
+</div>
 
-        <label for="email">Email address</label>
-        <input id="email" name="email" type="email" required autocomplete="email">
+<section class="panel">
+<h2>Buy Data</h2>
+<form id="orderForm">
+<label for="network">Network</label>
+<select id="network" name="network" required>
+<option value="mtn">MTN</option>
+<option value="airtel">Airtel</option>
+<option value="glo">Glo</option>
+<option value="9mobile">9mobile</option>
+</select>
+<label for="plan">Data plan</label>
+<select id="plan" name="plan" required>
+<option value="">Select a data plan</option>
+</select>
+<label for="phone">Phone number</label>
+<input id="phone" name="phone" type="tel" required placeholder="08012345678">
+<button id="orderBtn" class="primary" type="submit">Buy Data</button>
+<p id="orderStatus" class="status"></p>
+</form>
+</section>
 
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" required autocomplete="current-password">
+<section id="adminPanel" class="panel hidden">
+<h2 class="admin-heading">Administrator Panel</h2>
+<p class="muted">Manage customers, data plans and supplier connection.</p>
+<p id="adminStatus" class="status"></p>
 
-        <button id="authSubmit" class="primary" type="submit">Login</button>
-        <p id="authStatus" class="status"></p>
-      </form>
-    </section>
+<div class="admin-section">
+<h3>Rcards Supplier</h3>
+<p class="muted">Live supplier connection. API credentials are stored securely on Render.</p>
+<div class="provider-card">
+<strong>Rcards API</strong>
+<p class="muted">Connection status: <span id="rcardsConnection">Checking when requested</span></p>
+<p><strong>Supplier balance:</strong> <span id="rcardsBalance">Not checked</span></p>
+<div class="provider-actions">
+<button type="button" id="rcardsBalanceBtn">Check Rcards Balance</button>
+</div>
+<p id="rcardsBalanceStatus" class="status"></p>
+</div>
 
-    <section id="dashboard" class="hidden">
-      <div class="panel">
-        <h2>Welcome, <span id="greeting">Customer</span></h2>
-        <p class="muted" id="accountName"></p>
-        <p class="muted" id="accountEmail"></p>
+<div class="provider-card">
+<h3>Load Live Rcards Plans</h3>
+<label for="rcardsDataType">Plan category</label>
+<select id="rcardsDataType">
+<option value="sme">SME</option>
+<option value="corporate">Corporate</option>
+<option value="bucket">Bucket</option>
+<option value="pin">PIN</option>
+</select>
+<label for="rcardsNetwork">Network</label>
+<select id="rcardsNetwork">
+<option value="">All networks</option>
+<option value="MTN">MTN</option>
+<option value="AIRTEL">Airtel</option>
+<option value="GLO">Glo</option>
+<option value="9MOBILE">9mobile</option>
+</select>
+<button type="button" id="rcardsPlansBtn" class="primary">Fetch Live Plans</button>
+<p id="rcardsPlansStatus" class="status"></p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Network</th>
+<th>Plan</th>
+<th>Price</th>
+<th>Plan ID</th>
+</tr>
+</thead>
+<tbody id="rcardsPlans">
+<tr><td colspan="4">Live plans will appear here after fetching.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="notice">Customer purchases remain disabled until supplier transaction verification and refund handling are implemented and tested.</p>
+</div>
 
-        <div class="wallet">
-          Wallet Balance
-          <strong id="balance">₦0.00</strong>
-        </div>
+<div class="admin-section">
+<h3>Add a Data Plan</h3>
+<form id="adminPlanForm">
+<label for="adminNetwork">Network</label>
+<select id="adminNetwork" name="network" required>
+<option value="mtn">MTN</option>
+<option value="airtel">Airtel</option>
+<option value="glo">Glo</option>
+<option value="9mobile">9mobile</option>
+</select>
+<label for="adminLabel">Plan name</label>
+<input id="adminLabel" name="label" required placeholder="Example: MTN 1GB">
+<label for="adminValidity">Validity</label>
+<input id="adminValidity" name="validity" required placeholder="Example: 30 days">
+<label for="adminPrice">Price in Naira (₦)</label>
+<input id="adminPrice" name="price" type="number" min="1" step="0.01" required placeholder="Example: 389">
+<button id="adminPlanSubmit" class="primary" type="submit">Add Data Plan</button>
+</form>
+</div>
 
-        <div class="actions">
-          <button type="button" id="fundBtn">Fund Wallet</button>
-          <button type="button" id="refreshBtn" class="secondary">Refresh</button>
-          <button type="button" id="logoutBtn" class="danger">Logout</button>
-        </div>
-      </div>
+<div class="admin-section">
+<h3>Manage Data Plans</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Network</th><th>Plan</th><th>Validity</th><th>Price</th><th>Status / Action</th></tr></thead>
+<tbody id="adminPlans">
+<tr><td colspan="5">Plans will appear here.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
 
-      <div class="notice">
-        Test environment: customer transactions are not yet approved.
-        Data purchases are currently disabled. Only verified Paystack test
-        payments should credit the wallet.
-      </div>
+<div class="admin-section">
+<h3>Manage Customers</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Customer</th><th>Email</th><th>Wallet</th><th>Status / Action</th></tr></thead>
+<tbody id="adminCustomers">
+<tr><td colspan="4">Customers will appear here.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
 
-      <section class="panel">
-        <h2>Buy Data</h2>
-        <form id="orderForm">
-          <label for="network">Network</label>
-          <select id="network" name="network" required>
-            <option value="mtn">MTN</option>
-            <option value="airtel">Airtel</option>
-            <option value="glo">Glo</option>
-            <option value="9mobile">9mobile</option>
-          </select>
-
-          <label for="plan">Data plan</label>
-          <select id="plan" name="plan" required>
-            <option value="">Select a data plan</option>
-          </select>
-
-          <label for="phone">Phone number</label>
-          <input id="phone" name="phone" type="tel" required placeholder="08012345678">
-
-          <button id="orderBtn" class="primary" type="submit">Buy Data</button>
-          <p id="orderStatus" class="status"></p>
-        </form>
-      </section>
-
-      <!-- ADMIN PANEL: required by app.js -->
-      <section id="adminPanel" class="panel hidden">
-        <h2 class="admin-heading">Administrator Panel</h2>
-        <p class="muted">Manage customers and data plans.</p>
-        <p id="adminStatus" class="status"></p>
-
-        <div class="admin-section">
-          <h3>Add a Data Plan</h3>
-          <form id="adminPlanForm">
-            <label for="adminNetwork">Network</label>
-            <select id="adminNetwork" name="network" required>
-              <option value="mtn">MTN</option>
-              <option value="airtel">Airtel</option>
-              <option value="glo">Glo</option>
-              <option value="9mobile">9mobile</option>
-            </select>
-
-            <label for="adminLabel">Plan name</label>
-            <input id="adminLabel" name="label" required placeholder="Example: MTN 1GB">
-
-            <label for="adminValidity">Validity</label>
-            <input id="adminValidity" name="validity" required placeholder="Example: 30 days">
-
-            <label for="adminPrice">Price in Naira (₦)</label>
-            <input id="adminPrice" name="price" type="number" min="1" step="0.01" required placeholder="Example: 389">
-
-            <button id="adminPlanSubmit" class="primary" type="submit">Add Data Plan</button>
-          </form>
-        </div>
-
-        <div class="admin-section">
-          <h3>Manage Data Plans</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Network</th>
-                  <th>Plan</th>
-                  <th>Validity</th>
-                  <th>Price</th>
-                  <th>Status / Action</th>
-                </tr>
-              </thead>
-              <tbody id="adminPlans">
-                <tr><td colspan="5">Plans will appear here.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="admin-section">
-          <h3>Manage Customers</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Customer</th>
-                  <th>Email</th>
-                  <th>Wallet</th>
-                  <th>Status / Action</th>
-                </tr>
-              </thead>
-              <tbody id="adminCustomers">
-                <tr><td colspan="4">Customers will appear here.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2>Recent Transactions</h2>
-        <div id="history">
-          <p class="muted">Your transactions will appear here.</p>
-        </div>
-      </section>
-    </section>
-  </main>
-
-  <footer>
-    A/MUAZU DIGITAL DATA
-  </footer>
-
-  <script src="/assets/app.js" defer></script>
+<section class="panel">
+<h2>Recent Transactions</h2>
+<div id="history">
+<p class="muted">Your transactions will appear here.</p>
+</div>
+</section>
+</section>
+</main>
+<footer>A/MUAZU DIGITAL DATA</footer>
+<script src="/assets/app.js" defer></script>
 </body>
 </html>
